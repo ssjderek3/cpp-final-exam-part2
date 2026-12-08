@@ -1,12 +1,64 @@
+// Bank Account Class
 #include <iostream>
-#include <iomanip>
 #include <string>
+#include <iomanip>
 #include <limits>
-#include <memory>
-#include <algorithm>
+#include <cstdlib>
 using namespace std;
-template<class T> T read(const char* prompt) { T v; while (true) { cout << prompt; if (cin >> v) return v; if (cin.eof()) exit(0); cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); cout << "Invalid input. Try again.\n"; } }
-int sizeInput(const char* prompt) { int n; do { n=read<int>(prompt); } while(n<1 || n>100); return n; }
-class Account { double b=0; public: void deposit(double x){if(x>0)b+=x;} bool withdraw(double x){if(x<=0 || x>b)return false; b-=x;return true;} double balance()const{return b;} };
-void run(){Account a; double d=read<double>("Deposit: "); double w=read<double>("Withdrawal: "); a.deposit(d); if(!a.withdraw(w)) cout<<"Withdrawal rejected.\n"; cout<<fixed<<setprecision(2)<<"Balance: $"<<a.balance()<<"\n";}
-int main(){run();}
+
+// Read a numeric value and reject invalid input.
+template <typename T>
+T readNumber(const string& prompt) {
+    T value;
+    while (true) {
+        cout << prompt;
+        if (cin >> value) return value;
+        if (cin.eof()) exit(0);
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Try again.\n";
+    }
+}
+
+template <typename T>
+T positive(const string& prompt) {
+    T value;
+    do {
+        value = readNumber<T>(prompt);
+        if (value <= 0) cout << "Value must be positive.\n";
+    } while (value <= 0);
+    return value;
+}
+
+class BankAccount {
+private:
+    string accountHolder;
+    double balance;
+public:
+    BankAccount(string holder, double initial) : accountHolder(holder), balance(initial) {}
+    void deposit(double amount) {
+        if (amount <= 0) cout << "Invalid deposit.\n";
+        else balance += amount;
+    }
+    void withdraw(double amount) {
+        if (amount <= 0) cout << "Invalid withdrawal.\n";
+        else if (amount > balance) cout << "Insufficient funds.\n";
+        else balance -= amount;
+    }
+    void displayBalance() {
+        cout << "Account holder: " << accountHolder << "\nBalance: $"
+             << fixed << setprecision(2) << balance << '\n';
+        cout << defaultfloat << setprecision(6);
+    }
+};
+void exercise05() {
+    BankAccount account("Derek", 500);
+    account.deposit(200);
+    account.withdraw(150);
+    account.displayBalance();
+}
+
+int main() {
+    exercise05();
+    return 0;
+}

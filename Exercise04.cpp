@@ -1,12 +1,70 @@
+// Virtual Pet Class
 #include <iostream>
-#include <iomanip>
 #include <string>
+#include <iomanip>
 #include <limits>
-#include <memory>
-#include <algorithm>
+#include <cstdlib>
 using namespace std;
-template<class T> T read(const char* prompt) { T v; while (true) { cout << prompt; if (cin >> v) return v; if (cin.eof()) exit(0); cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); cout << "Invalid input. Try again.\n"; } }
-int sizeInput(const char* prompt) { int n; do { n=read<int>(prompt); } while(n<1 || n>100); return n; }
-class Pet { string name; int hunger=50,happiness=50; public: Pet(string n):name(n){} void feed(){hunger=max(0,hunger-20);} void play(){happiness=min(100,happiness+20); hunger=min(100,hunger+10);} void show(){cout<<name<<": hunger "<<hunger<<", happiness "<<happiness<<"\n";} };
-void run(){Pet pet(read<string>("Pet name: ")); pet.feed(); pet.play(); pet.show();}
-int main(){run();}
+
+// Read a numeric value and reject invalid input.
+template <typename T>
+T readNumber(const string& prompt) {
+    T value;
+    while (true) {
+        cout << prompt;
+        if (cin >> value) return value;
+        if (cin.eof()) exit(0);
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Try again.\n";
+    }
+}
+
+template <typename T>
+T positive(const string& prompt) {
+    T value;
+    do {
+        value = readNumber<T>(prompt);
+        if (value <= 0) cout << "Value must be positive.\n";
+    } while (value <= 0);
+    return value;
+}
+
+class VirtualPet {
+private:
+    string name;
+    int hunger, happiness;
+public:
+    VirtualPet(string n, int h, int happy) : name(n), hunger(h), happiness(happy) {
+        if (hunger < 0) hunger = 0;
+        if (hunger > 100) hunger = 100;
+        if (happiness < 0) happiness = 0;
+        if (happiness > 100) happiness = 100;
+    }
+    void feed() {
+        hunger -= 10;
+        if (hunger < 0) hunger = 0;
+    }
+    void play() {
+        happiness += 10;
+        if (happiness > 100) happiness = 100;
+    }
+    void displayStatus() {
+        cout << "Name: " << name << "\nHunger: " << hunger
+             << "\nHappiness: " << happiness << '\n';
+    }
+};
+void exercise04() {
+    VirtualPet pet("Buddy", 50, 60);
+    cout << "Before:\n";
+    pet.displayStatus();
+    pet.feed();
+    pet.play();
+    cout << "After:\n";
+    pet.displayStatus();
+}
+
+int main() {
+    exercise04();
+    return 0;
+}

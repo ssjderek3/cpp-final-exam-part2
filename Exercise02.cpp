@@ -1,11 +1,46 @@
+// Sum of the First 100 Odd Integers
 #include <iostream>
-#include <iomanip>
 #include <string>
+#include <iomanip>
 #include <limits>
-#include <memory>
-#include <algorithm>
+#include <cstdlib>
 using namespace std;
-template<class T> T read(const char* prompt) { T v; while (true) { cout << prompt; if (cin >> v) return v; if (cin.eof()) exit(0); cin.clear(); cin.ignore(numeric_limits<streamsize>::max(), '\n'); cout << "Invalid input. Try again.\n"; } }
-int sizeInput(const char* prompt) { int n; do { n=read<int>(prompt); } while(n<1 || n>100); return n; }
-void run(){int sum=0; for(int i=0;i<100;i++) sum+=2*i+1; cout<<"Sum: "<<sum<<"\n";}
-int main(){run();}
+
+// Read a numeric value and reject invalid input.
+template <typename T>
+T readNumber(const string& prompt) {
+    T value;
+    while (true) {
+        cout << prompt;
+        if (cin >> value) return value;
+        if (cin.eof()) exit(0);
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Try again.\n";
+    }
+}
+
+template <typename T>
+T positive(const string& prompt) {
+    T value;
+    do {
+        value = readNumber<T>(prompt);
+        if (value <= 0) cout << "Value must be positive.\n";
+    } while (value <= 0);
+    return value;
+}
+
+void exercise02() {
+    int sum = 0;
+    for (int i = 0; i < 100; i++) {
+        int odd = 2 * i + 1;
+        cout << odd << ' ';
+        sum += odd;
+    }
+    cout << "\nSum: " << sum << '\n';
+}
+
+int main() {
+    exercise02();
+    return 0;
+}
