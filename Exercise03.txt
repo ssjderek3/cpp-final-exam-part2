@@ -1,0 +1,7 @@
+Input:
+6
+4
+
+Output:
+Length: Width: Area: 24
+Perimeter: 20

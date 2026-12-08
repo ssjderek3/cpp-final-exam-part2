@@ -1,0 +1,12 @@
+Input:
+2
+2
+1
+2
+3
+4
+
+Output:
+Rows (1-100): Columns (1-100): Element: Element: Element: Element: Matrix:
+1 2 
+3 4 

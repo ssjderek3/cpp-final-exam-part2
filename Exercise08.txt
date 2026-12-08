@@ -1,0 +1,9 @@
+Input:
+4
+2
+4
+6
+8
+
+Output:
+Array size (1-100): Element: Element: Element: Element: Sum: 20

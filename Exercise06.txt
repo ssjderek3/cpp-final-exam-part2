@@ -1,0 +1,6 @@
+Input:
+10
+25
+
+Output:
+Value: New value: Updated value: 25

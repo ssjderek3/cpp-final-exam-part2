@@ -1,0 +1,5 @@
+Input:
+Vex
+
+Output:
+Pet name: Vex: hunger 40, happiness 70

@@ -1,0 +1,121 @@
+Input:
+9
+1
+2
+0
+2
+3
+100
+35
+0
+3
+2
+7
+12
+0
+4
+3
+2
+2
+1
+2
+3
+4
+0
+0
+
+Output:
+
+MAIN MENU
+1 Math
+2 Classes
+3 Basic pointers
+4 Dynamic memory
+0 Exit
+Choice: Invalid menu choice
+
+MAIN MENU
+1 Math
+2 Classes
+3 Basic pointers
+4 Dynamic memory
+0 Exit
+Choice: 
+SUBMENU 1
+1 Area of a Triangle
+2 Sum of the First 100 Odd Integers
+0 Back
+Choice: Sum: 10000
+
+SUBMENU 1
+1 Area of a Triangle
+2 Sum of the First 100 Odd Integers
+0 Back
+Choice: 
+MAIN MENU
+1 Math
+2 Classes
+3 Basic pointers
+4 Dynamic memory
+0 Exit
+Choice: 
+SUBMENU 2
+1 Rectangle Class
+2 Virtual Pet Class
+3 Bank Account Class
+0 Back
+Choice: Deposit: Withdrawal: Balance: $65.00
+
+SUBMENU 2
+1 Rectangle Class
+2 Virtual Pet Class
+3 Bank Account Class
+0 Back
+Choice: 
+MAIN MENU
+1 Math
+2 Classes
+3 Basic pointers
+4 Dynamic memory
+0 Exit
+Choice: 
+SUBMENU 3
+1 Modifying Variables Through Pointers
+2 Swap Two Numbers Using Pointers
+0 Back
+Choice: First: Second: After swap: 12, 7
+
+SUBMENU 3
+1 Modifying Variables Through Pointers
+2 Swap Two Numbers Using Pointers
+0 Back
+Choice: 
+MAIN MENU
+1 Math
+2 Classes
+3 Basic pointers
+4 Dynamic memory
+0 Exit
+Choice: 
+SUBMENU 4
+1 Dynamic Array Sum
+2 Dynamic Array Maximum
+3 Dynamic Matrix
+0 Back
+Choice: Rows (1-100): Columns (1-100): Element: Element: Element: Element: Matrix:
+1 2 
+3 4 
+
+SUBMENU 4
+1 Dynamic Array Sum
+2 Dynamic Array Maximum
+3 Dynamic Matrix
+0 Back
+Choice: 
+MAIN MENU
+1 Math
+2 Classes
+3 Basic pointers
+4 Dynamic memory
+0 Exit
+Choice: Goodbye

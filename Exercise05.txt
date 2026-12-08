@@ -1,0 +1,6 @@
+Input:
+100
+35
+
+Output:
+Deposit: Withdrawal: Balance: $65.00

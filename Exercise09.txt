@@ -1,0 +1,8 @@
+Input:
+3
+-9
+-2
+-7
+
+Output:
+Array size (1-100): Element: Element: Element: Maximum: -2

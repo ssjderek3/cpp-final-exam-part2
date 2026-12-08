@@ -1,0 +1,6 @@
+Input:
+7
+12
+
+Output:
+First: Second: After swap: 12, 7

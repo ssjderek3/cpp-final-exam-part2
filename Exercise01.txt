@@ -1,0 +1,6 @@
+Input:
+8
+5
+
+Output:
+Base: Height: Area: 20
